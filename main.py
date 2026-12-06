@@ -15,6 +15,10 @@ LINE = "The fridge light has come on four times tonight and nobody's opened the 
 
 
 def main() -> None:
+    if len(LINE) > 140:
+        raise ValueError(
+            f"line is {len(LINE)} characters, over the 140-character cap"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
